@@ -6,7 +6,7 @@
     <meta name="theme-color" content="#4F46E5" />
     <meta name="description" content="MDU SC/ST EWA - Association Management App" />
     
-    <!-- Content Security Policy for improved security -->
+    <!-- Content Security Policy: Allow scripts from self and ESM CDN, allow unsafe-inline for styles/scripts necessary for React -->
     <meta http-equiv="Content-Security-Policy" content="default-src 'self' https: data: blob: 'unsafe-inline' 'unsafe-eval'; connect-src 'self' https:;">
 
     <title>MDU SC/ST EWA</title>
@@ -41,18 +41,24 @@
     "lucide-react": "https://esm.sh/lucide-react@^0.561.0",
     "jspdf": "https://esm.sh/jspdf@2.5.1",
     "jspdf-autotable": "https://esm.sh/jspdf-autotable@3.8.2",
-    "crypto-js": "https://esm.sh/crypto-js@4.2.0"
+    "crypto-js": "https://esm.sh/crypto-js@4.2.0",
+    "vite": "https://esm.sh/vite@^7.2.7",
+    "@vitejs/plugin-react": "https://esm.sh/@vitejs/plugin-react@^5.1.2"
   }
 }
 </script>
 </head>
   <body class="bg-slate-50 text-slate-900 select-none">
     <div id="root"></div>
+    
+    <!-- THIS WAS MISSING: Load the actual React Application -->
+    <script type="module" src="./index.tsx"></script>
+
     <script>
       // Register Service Worker for PWA / Auto Update capabilities
       if ('serviceWorker' in navigator) {
         window.addEventListener('load', () => {
-          navigator.serviceWorker.register('sw.js').then(registration => {
+          navigator.serviceWorker.register('./sw.js').then(registration => {
             console.log('SW registered: ', registration);
           }).catch(registrationError => {
             console.log('SW registration failed: ', registrationError);
